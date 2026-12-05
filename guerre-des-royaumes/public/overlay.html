@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guerre des royaumes — Overlay</title>
+<link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="field" width="1080" height="1920"></canvas>
+
+  <header id="top">
+    <div class="title">⚔️ GUERRE DES ROYAUMES ⚔️</div>
+    <div class="row">
+      <div class="cell"><div class="k">MANCHE</div><div class="v" id="round">1</div></div>
+      <div class="cell timer"><div class="k" id="timerLabel">PRÉPARATION</div><div class="v" id="timer">0:00</div></div>
+      <div class="cell"><div class="k">BONUS</div><div class="v" id="mult">×1</div></div>
+    </div>
+  </header>
+
+  <div id="castles"></div>
+  <div id="emblem"><div class="ring"><span id="emblemIcon">⚔️</span></div><div class="lbl" id="emblemLbl">PRÉPARATION</div></div>
+  <div id="feed"></div>
+
+  <section id="tug"></section>
+
+  <section id="join">
+    <div class="join-title">💬 ÉCRIS DANS LE CHAT POUR REJOINDRE UN ROYAUME</div>
+    <div class="join-chips" id="joinChips"></div>
+  </section>
+
+  <section id="legend">
+    <div class="units" id="units"></div>
+    <div class="hint">⏱️ <b>ASSAUT FINAL</b> : puissance <b id="finalMult">×2</b> les <b id="finalSec">30</b> dernières secondes · le perdant est <b>détruit</b> !</div>
+  </section>
+
+  <div id="bigcount"></div>
+  <div id="announce"></div>
+  <div id="result"></div>
+  <div id="conn">connexion…</div>
+</div>
+<script src="overlay.js"></script>
+</body>
+</html>

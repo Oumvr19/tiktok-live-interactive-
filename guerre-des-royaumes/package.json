@@ -1,0 +1,17 @@
+{
+  "name": "guerre-des-royaumes",
+  "version": "1.0.0",
+  "description": "Jeu interactif TikTok LIVE : 4 royaumes s'affrontent, les cadeaux envoient des armées",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo",
+    "test": "node --test"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "tiktok-live-connector": "^2.5.0",
+    "ws": "^8.23.1"
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guerre des royaumes — Contrôle</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #1b120a; color: #f4e4c1; margin: 0; padding: 20px; display: flex; gap: 24px; flex-wrap: wrap; }
+  .col { flex: 1; min-width: 320px; max-width: 540px; }
+  h1 { font-size: 22px; margin: 0 0 10px; } h2 { font-size: 15px; color: #e8c98a; margin: 18px 0 6px; text-transform: uppercase; letter-spacing: 1px; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 9px 13px; margin: 3px; cursor: pointer; background: #5b3a1e; color: #fff; }
+  button:hover { filter: brightness(1.25); } .warn { background: #8a1d10; } .ok { background: #1f6a2e; }
+  input { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid #6b4a1f; background: #0d0a06; color: #fff; width: 190px; }
+  iframe { width: 405px; height: 720px; border: 3px solid #c8902a; border-radius: 16px; background: #000; }
+  .muted { color: #c9b28a; font-size: 14px; } code { color: #ffd36b; }
+</style>
+</head>
+<body>
+<div class="col">
+  <h1>⚔️ Guerre des royaumes — panneau de contrôle</h1>
+  <p class="muted">Simule des événements pour tester. En live, les vrais messages et cadeaux TikTok arrivent tout seuls.</p>
+
+  <h2>Viewer simulé</h2>
+  <input id="user" value="viewer_test"> <button onclick="rnd()">🎲 pseudo aléatoire</button>
+
+  <h2>1. Rejoindre un royaume (message chat)</h2>
+  <div id="teams"></div>
+
+  <h2>2. Envoyer un cadeau</h2>
+  <div id="gifts"></div>
+
+  <h2>Autres</h2>
+  <button onclick="ev('like',{count:25})">❤️ 25 likes</button>
+  <button onclick="ev('follow')">➕ Follow</button>
+  <button onclick="ev('share')">📢 Partage</button>
+
+  <h2>Partie</h2>
+  <button class="ok" onclick="cmd('demo')" id="demoBtn">🧪 Démo auto</button>
+  <button onclick="cmd('skip')">⏭️ Phase suivante</button>
+  <button class="warn" onclick="if(confirm('Tout remettre à zéro (rois, victoires) ?'))cmd('reset')">♻️ Reset</button>
+  <p class="muted">Overlay pour TikTok LIVE Studio / OBS (source navigateur 1080×1920) : <code id="url"></code></p>
+</div>
+<div class="col"><iframe src="/"></iframe></div>
+<script>
+  const GIFTS = [['Rose',1],['Doigt de cœur',5],['Parfum',20],['Donut',30],['Confettis',100],['Couronne',199],['Galaxie',1000]];
+  document.getElementById('gifts').innerHTML = GIFTS.map(([n,c]) => `<button onclick="ev('gift',{coins:${c},giftName:'${n}'})">${n} · ${c}🪙</button>`).join('')
+    + `<button onclick="ev('gift',{coins:10,count:10,giftName:'Rose'})">10× Rose</button>`;
+  document.getElementById('url').textContent = location.origin + '/';
+  let ws;
+  (function c() {
+    ws = new WebSocket(`ws://${location.host}`);
+    ws.onclose = () => setTimeout(c, 2000);
+    ws.onmessage = e => {
+      const m = JSON.parse(e.data);
+      if (m.t === 'demo') document.getElementById('demoBtn').textContent = m.on ? '🧪 Démo auto : ON' : '🧪 Démo auto : OFF';
+      if (m.t === 'state' && !document.getElementById('teams').children.length)
+        document.getElementById('teams').innerHTML = m.state.teams.map(t => `<button style="background:${t.dark}" onclick="ev('chat',{text:'${t.keyword}'})">${t.emoji} ${t.name}</button>`).join('');
+    };
+  })();
+  const user = () => document.getElementById('user').value.trim() || 'viewer_test';
+  const ev = (type, extra = {}) => ws.send(JSON.stringify({ cmd: 'event', event: { type, user: user(), count: 1, ...extra } }));
+  const cmd = c => ws.send(JSON.stringify({ cmd: c }));
+  const rnd = () => document.getElementById('user').value = ['nova','kiki','zak','lou','rami','sasha','yuna','momo','ziggy','bella'][Math.random()*10|0] + '_' + (Math.random()*900+100|0);
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission Orbite — Overlay</title>
+<link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="stars"></canvas>
+
+  <!-- Tableau de vol -->
+  <header id="board">
+    <div class="board-row">
+      <div class="cell">
+        <div class="k">VOL</div>
+        <div class="v" id="flight">MO 000</div>
+      </div>
+      <div class="cell dest">
+        <div class="k">DESTINATION</div>
+        <div class="v"><span id="destEmoji">🌕</span> <span id="destName">LUNE</span></div>
+      </div>
+      <div class="cell">
+        <div class="k">STATUT</div>
+        <div class="v status" id="status">EMBARQUEMENT</div>
+      </div>
+    </div>
+    <div class="fuel">
+      <div class="fuel-label"><span>⛽ CARBURANT</span><span id="fuelText">0 / 150 L</span></div>
+      <div class="fuel-track"><div class="fuel-fill" id="fuelFill"></div><div class="fuel-shine"></div></div>
+      <div class="fuel-hint" id="fuelHint">Chaque cadeau = du carburant · likes ❤️ aussi !</div>
+    </div>
+  </header>
+
+  <!-- Fusée -->
+  <div id="rocketWrap">
+    <div id="rocket">
+      <div class="nose">
+        <div class="window-ring"><div class="seat commander" id="cmdSeat"></div></div>
+      </div>
+      <div class="body">
+        <div class="deck" data-tier="first"><div class="tier-tag">💎 PREMIÈRE <b class="left"></b></div><div class="seats"></div></div>
+        <div class="deck" data-tier="business"><div class="tier-tag">💼 AFFAIRES <b class="left"></b></div><div class="seats"></div></div>
+        <div class="deck" data-tier="economy"><div class="tier-tag">🎫 ÉCO <b class="left"></b></div><div class="seats"></div></div>
+      </div>
+      <div class="fin l"></div><div class="fin r"></div>
+      <div class="engine"><div class="flame"></div><div class="flame f2"></div></div>
+    </div>
+    <div id="smoke"></div>
+  </div>
+
+  <!-- Quai d'embarquement -->
+  <div id="pad">
+    <div class="pad-title">🧍 QUAI D'EMBARQUEMENT — envoie un cadeau pour monter à bord !</div>
+    <div id="waiting"></div>
+  </div>
+
+  <!-- Tarifs -->
+  <footer id="prices">
+    <div class="chip eco">🌹 1 = ÉCO</div>
+    <div class="chip biz">20+ 🪙 = AFFAIRES</div>
+    <div class="chip first">100+ 🪙 = PREMIÈRE</div>
+    <div class="chip cmd">TOP 1 = 👑 PILOTE</div>
+  </footer>
+
+  <div id="cruise">
+    <div class="planet" id="cruisePlanet"></div>
+    <div class="ship">🚀</div>
+    <div class="cruise-text"><div id="cruiseTitle">EN ROUTE VERS MARS</div><div id="cruiseSub"></div></div>
+  </div>
+  <div id="feed"></div>
+  <div id="announce"></div>
+  <div id="countdown"></div>
+  <div id="arrival"></div>
+  <div id="conn">connexion…</div>
+</div>
+<script src="overlay.js"></script>
+</body>
+</html>

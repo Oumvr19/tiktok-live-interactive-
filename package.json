@@ -1,0 +1,26 @@
+{
+  "name": "mission-orbite",
+  "version": "1.0.0",
+  "description": "Jeu interactif pour TikTok LIVE : les cadeaux font embarquer les viewers dans une fusée",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Oumvr19/tiktok-live-interactive-.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Oumvr19/tiktok-live-interactive-/issues"
+  },
+  "homepage": "https://github.com/Oumvr19/tiktok-live-interactive-#readme",
+  "dependencies": {
+    "tiktok-live-connector": "^2.5.0",
+    "ws": "^8.23.1"
+  },
+  "type": "module"
+}

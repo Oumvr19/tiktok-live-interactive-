@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission Orbite — Contrôle</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0c0f2e; color: #fff; margin: 0; padding: 20px; display: flex; gap: 24px; flex-wrap: wrap; }
+  .col { flex: 1; min-width: 320px; max-width: 520px; }
+  h1 { font-size: 22px; margin: 0 0 14px; } h2 { font-size: 16px; color: #8fa0d8; margin: 20px 0 8px; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 10px 14px; margin: 3px; cursor: pointer; background: #2b3488; color: #fff; }
+  button:hover { background: #3d48b8; } button.warn { background: #a3204b; } button.ok { background: #1f7a4d; }
+  input { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid #445; background: #070a20; color: #fff; width: 200px; }
+  iframe { width: 405px; height: 720px; border: 2px solid #2b3488; border-radius: 16px; background: #000; }
+  .muted { color: #8fa0d8; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="col">
+  <h1>🚀 Mission Orbite — panneau de contrôle</h1>
+  <p class="muted">Simule des événements pour tester l'overlay. En live, les vrais cadeaux TikTok arrivent automatiquement.</p>
+
+  <h2>Viewer simulé</h2>
+  <input id="user" value="viewer_test"> <button onclick="rnd()">🎲 pseudo aléatoire</button>
+
+  <h2>Cadeaux</h2>
+  <div id="gifts"></div>
+
+  <h2>Autres actions</h2>
+  <button onclick="ev('like',{count:15})">❤️ 15 likes</button>
+  <button onclick="ev('follow')">➕ Follow</button>
+  <button onclick="ev('share')">📢 Partage</button>
+  <button onclick="ev('join')">👋 Arrivée</button>
+
+  <h2>Partie</h2>
+  <button class="ok" onclick="cmd('demo')" id="demoBtn">🧪 Démo auto (on/off)</button>
+  <button onclick="cmd('launch')">🚀 Forcer le décollage</button>
+  <button class="warn" onclick="if(confirm('Tout remettre à zéro ?'))cmd('reset')">♻️ Reset</button>
+  <p class="muted">Overlay à ajouter dans TikTok LIVE Studio / OBS (source navigateur 1080×1920) :<br><code id="url"></code></p>
+</div>
+<div class="col"><iframe src="/"></iframe></div>
+<script>
+  const GIFTS = [['Rose',1],['TikTok',1],['Doigt de cœur',5],['Parfum',20],['Donut',30],['Mains cœur',100],['Couronne',199],['Galaxie',1000]];
+  document.getElementById('gifts').innerHTML = GIFTS.map(([n,c]) => `<button onclick="ev('gift',{coins:${c},giftName:'${n}'})">${n} · ${c}🪙</button>`).join('');
+  document.getElementById('url').textContent = location.origin + '/';
+  let ws; (function c(){ ws = new WebSocket(`ws://${location.host}`); ws.onclose = () => setTimeout(c, 2000); })();
+  const user = () => document.getElementById('user').value.trim() || 'viewer_test';
+  const ev = (type, extra = {}) => ws.send(JSON.stringify({ cmd: 'event', event: { type, user: user(), count: 1, ...extra } }));
+  const cmd = c => ws.send(JSON.stringify({ cmd: c }));
+  const rnd = () => document.getElementById('user').value = ['nova','kiki','zak','lou','rami','sasha','yuna','momo','ziggy','bella'][Math.random()*10|0] + '_' + (Math.random()*900+100|0);
+</script>
+</body>
+</html>
